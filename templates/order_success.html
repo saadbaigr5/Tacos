@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Order Placed — GRANDES Tacos{% endblock %}
+
+{% block content %}
+<section class="success-page">
+  <div class="success-card">
+    <p class="success-kicker">Order confirmed</p>
+    <h1>Gracias, {{ order.name }}!</h1>
+    <p>We’re firing up your {{ order.order_type }} order. We’ll call you at <strong>{{ order.phone }}</strong> if needed.</p>
+    <div class="success-total">Total paid: <strong>${{ '%.2f'|format(order.total) }}</strong></div>
+    <ul class="success-items">
+      {% for item in order.items %}
+        <li>{{ item.qty }}× {{ item.name }} — ${{ '%.2f'|format(item.line_total) }}</li>
+      {% endfor %}
+    </ul>
+    <a class="btn btn-primary" href="{{ url_for('index') }}">Back to Menu</a>
+  </div>
+</section>
+{% endblock %}

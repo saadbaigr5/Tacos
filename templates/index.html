@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}GRANDES Tacos — Order Online{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-media">
+    <img src="{{ url_for('static', filename='images/hero-tacos.jpg') }}" alt="Fresh street tacos" />
+    <div class="hero-scrim"></div>
+  </div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Order Online</p>
+    <h1 class="hero-brand">
+      <span class="brand-grandes">GRANDES</span>
+      <span class="brand-tacos">Tacos</span>
+    </h1>
+    <p class="hero-tagline">Street tacos, trompo, birria &amp; more — made fresh, served bold.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="#menu">Order Now</a>
+      <a class="btn btn-ghost" href="{{ url_for('cart_page') }}">View Cart</a>
+    </div>
+  </div>
+</section>
+
+<section class="order-bar" id="menu">
+  <div class="order-bar-inner">
+    <div class="order-type">
+      <button type="button" class="order-type-btn active" data-type="delivery">Delivery</button>
+      <button type="button" class="order-type-btn" data-type="pickup">Pick-Up</button>
+    </div>
+  </div>
+</section>
+
+<nav class="cat-nav" aria-label="Menu categories">
+  <div class="cat-nav-track">
+    {% for cat in categories %}
+      <a class="cat-chip" href="#cat-{{ cat.id }}">{{ cat.name }}</a>
+    {% endfor %}
+  </div>
+</nav>
+
+{% for cat in categories %}
+<section class="menu-section" id="cat-{{ cat.id }}">
+  <div class="section-head">
+    <h2>{{ cat.name }}</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="product-grid">
+    {% for item in grouped[cat.id] %}
+    <article class="product-card" data-id="{{ item.id }}">
+      <div class="product-media">
+        <img src="{{ url_for('static', filename='images/menu/' + item.image) }}" alt="{{ item.name }}" loading="lazy" />
+        {% if item.get('badge') %}
+          <span class="product-badge">{{ item.badge }}</span>
+        {% endif %}
+      </div>
+      <div class="product-body">
+        <h3>{{ item.name }}</h3>
+        <p>{{ item.description }}</p>
+        <div class="product-footer">
+          <span class="price">${{ '%.2f'|format(item.price) }}</span>
+          <button
+            type="button"
+            class="btn btn-add"
+            data-add="{{ item.id }}"
+            aria-label="Add {{ item.name }} to cart"
+          >
+            Add to Cart
+          </button>
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.querySelectorAll('.order-type-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.order-type-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+</script>
+{% endblock %}

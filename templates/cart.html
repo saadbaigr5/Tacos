@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Your Cart — GRANDES Tacos{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <h1>Your Cart</h1>
+  <p>{% if count %}{{ count }} item{% if count != 1 %}s{% endif %} ready to order{% else %}Nothing here yet — grab some tacos{% endif %}</p>
+</section>
+
+<section class="cart-page">
+  {% if items %}
+  <div class="cart-list" id="cart-list">
+    {% for item in items %}
+    <article class="cart-row" data-id="{{ item.id }}">
+      <img src="{{ url_for('static', filename='images/menu/' + item.image) }}" alt="{{ item.name }}" />
+      <div class="cart-info">
+        <h3>{{ item.name }}</h3>
+        <p class="muted">${{ '%.2f'|format(item.price) }} each</p>
+      </div>
+      <div class="qty-ctrl">
+        <button type="button" class="qty-btn" data-delta="-1" aria-label="Decrease">−</button>
+        <span class="qty-val">{{ item.qty }}</span>
+        <button type="button" class="qty-btn" data-delta="1" aria-label="Increase">+</button>
+      </div>
+      <div class="cart-line">${{ '%.2f'|format(item.line_total) }}</div>
+      <button type="button" class="cart-remove" data-remove="{{ item.id }}" aria-label="Remove">×</button>
+    </article>
+    {% endfor %}
+  </div>
+
+  <aside class="cart-summary">
+    <h2>Order Summary</h2>
+    <div class="summary-row">
+      <span>Subtotal</span>
+      <strong id="summary-total">${{ '%.2f'|format(total) }}</strong>
+    </div>
+    <div class="summary-row muted">
+      <span>Tax</span>
+      <span>Calculated at checkout</span>
+    </div>
+    <a class="btn btn-primary btn-block" href="{{ url_for('checkout') }}">Checkout</a>
+    <a class="btn btn-ghost btn-block" href="{{ url_for('index') }}#menu">Keep Ordering</a>
+  </aside>
+  {% else %}
+  <div class="empty-cart">
+    <p>Your cart is empty.</p>
+    <a class="btn btn-primary" href="{{ url_for('index') }}#menu">Browse Menu</a>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}
